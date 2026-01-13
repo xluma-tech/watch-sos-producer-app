@@ -1,0 +1,38 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.soswatch.app-mergeReleaseResources-34:/values-v24/values-v24.xml",
+            "map": [
+                {
+                    "source": "/home/joy/.gradle/caches/transforms-3/697ee353b063d3c1ee71219466070b5b/transformed/appcompat-1.6.1/res/values-v24/values-v24.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,212",
+                        "endColumns": "156,134",
+                        "endOffsets": "207,342"
+                    }
+                },
+                {
+                    "source": "/home/joy/.gradle/caches/transforms-3/90f3469032617099980e23204bd9861b/transformed/wear-1.3.0/res/values-v24/values-v24.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "14",
+                        "endColumns": "12",
+                        "endOffsets": "929"
+                    },
+                    "to": {
+                        "startLines": "4",
+                        "startColumns": "4",
+                        "startOffsets": "347",
+                        "endLines": "16",
+                        "endColumns": "12",
+                        "endOffsets": "1221"
+                    }
+                }
+            ]
+        }
+    ]
+}

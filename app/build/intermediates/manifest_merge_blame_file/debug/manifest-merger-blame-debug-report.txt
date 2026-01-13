@@ -1,0 +1,213 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.soswatch.app"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-feature android:name="android.hardware.type.watch" />
+11-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:4:5-64
+11-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:4:19-61
+12    <uses-feature
+12-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:5:5-89
+13        android:name="android.hardware.camera.any"
+13-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:5:19-61
+14        android:required="false" />
+14-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:5:62-86
+15    <uses-feature
+15-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:6:5-89
+16        android:name="android.hardware.microphone"
+16-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:6:19-61
+17        android:required="false" />
+17-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:6:62-86
+18
+19    <uses-permission android:name="android.permission.CAMERA" />
+19-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:8:5-65
+19-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:8:22-62
+20    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+20-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:9:5-71
+20-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:9:22-68
+21    <uses-permission android:name="android.permission.INTERNET" />
+21-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:10:5-67
+21-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:10:22-64
+22    <uses-permission android:name="android.permission.WAKE_LOCK" />
+22-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:11:5-68
+22-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:11:22-65
+23    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+23-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:12:5-79
+23-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:12:22-76
+24    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+24-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:13:5-81
+24-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:13:22-78
+25    <uses-permission android:name="android.permission.READ_CONTACTS" />
+25-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:14:5-72
+25-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:14:22-69
+26    <uses-permission android:name="android.permission.SEND_SMS" />
+26-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:15:5-67
+26-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:15:22-64
+27
+28    <permission
+28-->[androidx.core:core:1.12.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\66eab059273d7711764ca64e2bd58a42\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+29        android:name="com.soswatch.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+29-->[androidx.core:core:1.12.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\66eab059273d7711764ca64e2bd58a42\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+30        android:protectionLevel="signature" />
+30-->[androidx.core:core:1.12.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\66eab059273d7711764ca64e2bd58a42\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+31
+32    <uses-permission android:name="com.soswatch.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+32-->[androidx.core:core:1.12.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\66eab059273d7711764ca64e2bd58a42\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+32-->[androidx.core:core:1.12.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\66eab059273d7711764ca64e2bd58a42\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+33
+34    <application
+34-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:17:5-42:19
+35        android:allowBackup="true"
+35-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:18:9-35
+36        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+36-->[androidx.core:core:1.12.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\66eab059273d7711764ca64e2bd58a42\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+37        android:debuggable="true"
+38        android:extractNativeLibs="false"
+39        android:icon="@mipmap/ic_launcher"
+39-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:19:9-43
+40        android:label="@string/app_name"
+40-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:20:9-41
+41        android:supportsRtl="true"
+41-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:21:9-35
+42        android:theme="@android:style/Theme.DeviceDefault" >
+42-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:22:9-59
+43        <uses-library
+43-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:24:9-26:40
+44            android:name="com.google.android.wearable"
+44-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:25:13-55
+45            android:required="false" />
+45-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:26:13-37
+46
+47        <activity
+47-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:28:9-36:20
+48            android:name="com.soswatch.app.MainActivity"
+48-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:29:13-41
+49            android:exported="true"
+49-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:30:13-36
+50            android:label="@string/app_name" >
+50-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:31:13-45
+51            <intent-filter>
+51-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:32:13-35:29
+52                <action android:name="android.intent.action.MAIN" />
+52-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:33:17-69
+52-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:33:25-66
+53
+54                <category android:name="android.intent.category.LAUNCHER" />
+54-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:34:17-77
+54-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:34:27-74
+55            </intent-filter>
+56        </activity>
+57        <activity
+57-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:38:9-41:52
+58            android:name="com.soswatch.app.SOSStreamActivity"
+58-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:39:13-46
+59            android:exported="false"
+59-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:40:13-37
+60            android:screenOrientation="portrait" />
+60-->E:\Xluma Project\Stadium-watch-demo-app-main\app\src\main\AndroidManifest.xml:41:13-49
+61
+62        <service
+62-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Sudip Bala\.gradle\caches\transforms-3\32a7e304a8625cb8b0e1e0eed467f14d\transformed\camera-camera2-1.3.1\AndroidManifest.xml:24:9-33:19
+63            android:name="androidx.camera.core.impl.MetadataHolderService"
+63-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Sudip Bala\.gradle\caches\transforms-3\32a7e304a8625cb8b0e1e0eed467f14d\transformed\camera-camera2-1.3.1\AndroidManifest.xml:25:13-75
+64            android:enabled="false"
+64-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Sudip Bala\.gradle\caches\transforms-3\32a7e304a8625cb8b0e1e0eed467f14d\transformed\camera-camera2-1.3.1\AndroidManifest.xml:26:13-36
+65            android:exported="false" >
+65-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Sudip Bala\.gradle\caches\transforms-3\32a7e304a8625cb8b0e1e0eed467f14d\transformed\camera-camera2-1.3.1\AndroidManifest.xml:27:13-37
+66            <meta-data
+66-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Sudip Bala\.gradle\caches\transforms-3\32a7e304a8625cb8b0e1e0eed467f14d\transformed\camera-camera2-1.3.1\AndroidManifest.xml:30:13-32:89
+67                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+67-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Sudip Bala\.gradle\caches\transforms-3\32a7e304a8625cb8b0e1e0eed467f14d\transformed\camera-camera2-1.3.1\AndroidManifest.xml:31:17-103
+68                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+68-->[androidx.camera:camera-camera2:1.3.1] C:\Users\Sudip Bala\.gradle\caches\transforms-3\32a7e304a8625cb8b0e1e0eed467f14d\transformed\camera-camera2-1.3.1\AndroidManifest.xml:32:17-86
+69        </service>
+70
+71        <activity
+71-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\4ccf9a92205e02f4f5a52b8057254065\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:9-22:45
+72            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+72-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\4ccf9a92205e02f4f5a52b8057254065\transformed\play-services-base-18.1.0\AndroidManifest.xml:20:19-85
+73            android:exported="false"
+73-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\4ccf9a92205e02f4f5a52b8057254065\transformed\play-services-base-18.1.0\AndroidManifest.xml:22:19-43
+74            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+74-->[com.google.android.gms:play-services-base:18.1.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\4ccf9a92205e02f4f5a52b8057254065\transformed\play-services-base-18.1.0\AndroidManifest.xml:21:19-78
+75
+76        <meta-data
+76-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\f0e0373f982c296e9022f45ca8f895eb\transformed\play-services-basement-18.1.0\AndroidManifest.xml:21:9-23:69
+77            android:name="com.google.android.gms.version"
+77-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\f0e0373f982c296e9022f45ca8f895eb\transformed\play-services-basement-18.1.0\AndroidManifest.xml:22:13-58
+78            android:value="@integer/google_play_services_version" />
+78-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\f0e0373f982c296e9022f45ca8f895eb\transformed\play-services-basement-18.1.0\AndroidManifest.xml:23:13-66
+79
+80        <provider
+80-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\8b963607acd7529194bc0aa2ef7cdafc\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+81            android:name="androidx.startup.InitializationProvider"
+81-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\8b963607acd7529194bc0aa2ef7cdafc\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+82            android:authorities="com.soswatch.app.androidx-startup"
+82-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\8b963607acd7529194bc0aa2ef7cdafc\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+83            android:exported="false" >
+83-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\8b963607acd7529194bc0aa2ef7cdafc\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+84            <meta-data
+84-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\8b963607acd7529194bc0aa2ef7cdafc\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+85                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+85-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\8b963607acd7529194bc0aa2ef7cdafc\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+86                android:value="androidx.startup" />
+86-->[androidx.emoji2:emoji2:1.2.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\8b963607acd7529194bc0aa2ef7cdafc\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+87            <meta-data
+87-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Sudip Bala\.gradle\caches\transforms-3\515fb94898fafb90668c8c9280482c96\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+88                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+88-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Sudip Bala\.gradle\caches\transforms-3\515fb94898fafb90668c8c9280482c96\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+89                android:value="androidx.startup" />
+89-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Sudip Bala\.gradle\caches\transforms-3\515fb94898fafb90668c8c9280482c96\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+90            <meta-data
+90-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+91                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+91-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+92                android:value="androidx.startup" />
+92-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+93        </provider>
+94
+95        <receiver
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+96            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+97            android:directBootAware="false"
+97-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+98            android:enabled="true"
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+99            android:exported="true"
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+100            android:permission="android.permission.DUMP" >
+100-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+101            <intent-filter>
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+102                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+103            </intent-filter>
+104            <intent-filter>
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+105                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+106            </intent-filter>
+107            <intent-filter>
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+108                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+109            </intent-filter>
+110            <intent-filter>
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+111                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Sudip Bala\.gradle\caches\transforms-3\0ff0f1e5a538543bd4c2abf68d816b50\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+112            </intent-filter>
+113        </receiver>
+114    </application>
+115
+116</manifest>
