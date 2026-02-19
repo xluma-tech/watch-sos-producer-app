@@ -4,7 +4,7 @@
             "outputFile": "com.soswatch.app-mergeDebugResources-34:/values-sw210dp-v13/values-sw210dp-v13.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Sudip Bala\\.gradle\\caches\\transforms-3\\90f3469032617099980e23204bd9861b\\transformed\\wear-1.3.0\\res\\values-sw210dp-v13\\values-sw210dp-v13.xml",
+                    "source": "/mnt/ssd/gradle-cache/caches/transforms-3/90f3469032617099980e23204bd9861b/transformed/wear-1.3.0/res/values-sw210dp-v13/values-sw210dp-v13.xml",
                     "from": {
                         "startLines": "2,3,4,5",
                         "startColumns": "4,4,4,4",

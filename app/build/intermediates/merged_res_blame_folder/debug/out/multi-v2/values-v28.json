@@ -4,7 +4,7 @@
             "outputFile": "com.soswatch.app-mergeDebugResources-34:/values-v28/values-v28.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Sudip Bala\\.gradle\\caches\\transforms-3\\697ee353b063d3c1ee71219466070b5b\\transformed\\appcompat-1.6.1\\res\\values-v28\\values-v28.xml",
+                    "source": "/mnt/ssd/gradle-cache/caches/transforms-3/697ee353b063d3c1ee71219466070b5b/transformed/appcompat-1.6.1/res/values-v28/values-v28.xml",
                     "from": {
                         "startLines": "2,3,4,8",
                         "startColumns": "4,4,4,4",

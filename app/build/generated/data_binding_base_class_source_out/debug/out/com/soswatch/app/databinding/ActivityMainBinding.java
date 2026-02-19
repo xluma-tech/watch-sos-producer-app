@@ -5,7 +5,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
@@ -21,24 +20,11 @@ public final class ActivityMainBinding implements ViewBinding {
   private final BoxInsetLayout rootView;
 
   @NonNull
-  public final TextView contactText;
-
-  @NonNull
-  public final Button selectContactButton;
-
-  @NonNull
   public final Button sosButton;
 
-  @NonNull
-  public final TextView titleText;
-
-  private ActivityMainBinding(@NonNull BoxInsetLayout rootView, @NonNull TextView contactText,
-      @NonNull Button selectContactButton, @NonNull Button sosButton, @NonNull TextView titleText) {
+  private ActivityMainBinding(@NonNull BoxInsetLayout rootView, @NonNull Button sosButton) {
     this.rootView = rootView;
-    this.contactText = contactText;
-    this.selectContactButton = selectContactButton;
     this.sosButton = sosButton;
-    this.titleText = titleText;
   }
 
   @Override
@@ -68,32 +54,13 @@ public final class ActivityMainBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
-      id = R.id.contactText;
-      TextView contactText = ViewBindings.findChildViewById(rootView, id);
-      if (contactText == null) {
-        break missingId;
-      }
-
-      id = R.id.selectContactButton;
-      Button selectContactButton = ViewBindings.findChildViewById(rootView, id);
-      if (selectContactButton == null) {
-        break missingId;
-      }
-
       id = R.id.sosButton;
       Button sosButton = ViewBindings.findChildViewById(rootView, id);
       if (sosButton == null) {
         break missingId;
       }
 
-      id = R.id.titleText;
-      TextView titleText = ViewBindings.findChildViewById(rootView, id);
-      if (titleText == null) {
-        break missingId;
-      }
-
-      return new ActivityMainBinding((BoxInsetLayout) rootView, contactText, selectContactButton,
-          sosButton, titleText);
+      return new ActivityMainBinding((BoxInsetLayout) rootView, sosButton);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

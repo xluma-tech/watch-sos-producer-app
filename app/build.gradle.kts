@@ -19,6 +19,12 @@ android {
             abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
         }
     }
+    
+    packagingOptions {
+        resources {
+            excludes += setOf("META-INF/INDEX.LIST", "META-INF/io.netty.versions.properties")
+        }
+    }
 
     buildTypes {
         release {
@@ -68,4 +74,13 @@ dependencies {
     
     // Location
     implementation("com.google.android.gms:play-services-location:21.0.1")
+    
+    // WebRTC
+    implementation("io.github.webrtc-sdk:android:125.6422.06")
+    
+    // Socket.IO
+    implementation("io.socket:socket.io-client:2.1.0")
+    
+    // JSON
+    implementation("com.google.code.gson:gson:2.10.1")
 }

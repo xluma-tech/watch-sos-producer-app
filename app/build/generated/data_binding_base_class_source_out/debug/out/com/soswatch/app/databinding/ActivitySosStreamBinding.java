@@ -9,20 +9,20 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.camera.view.PreviewView;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.soswatch.app.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
 import java.lang.String;
+import org.webrtc.SurfaceViewRenderer;
 
 public final class ActivitySosStreamBinding implements ViewBinding {
   @NonNull
   private final FrameLayout rootView;
 
   @NonNull
-  public final PreviewView cameraPreview;
+  public final SurfaceViewRenderer cameraPreview;
 
   @NonNull
   public final TextView locationText;
@@ -36,15 +36,20 @@ public final class ActivitySosStreamBinding implements ViewBinding {
   @NonNull
   public final Button stopButton;
 
+  @NonNull
+  public final TextView viewerCountText;
+
   private ActivitySosStreamBinding(@NonNull FrameLayout rootView,
-      @NonNull PreviewView cameraPreview, @NonNull TextView locationText,
-      @NonNull TextView sessionText, @NonNull TextView statusText, @NonNull Button stopButton) {
+      @NonNull SurfaceViewRenderer cameraPreview, @NonNull TextView locationText,
+      @NonNull TextView sessionText, @NonNull TextView statusText, @NonNull Button stopButton,
+      @NonNull TextView viewerCountText) {
     this.rootView = rootView;
     this.cameraPreview = cameraPreview;
     this.locationText = locationText;
     this.sessionText = sessionText;
     this.statusText = statusText;
     this.stopButton = stopButton;
+    this.viewerCountText = viewerCountText;
   }
 
   @Override
@@ -75,7 +80,7 @@ public final class ActivitySosStreamBinding implements ViewBinding {
     int id;
     missingId: {
       id = R.id.cameraPreview;
-      PreviewView cameraPreview = ViewBindings.findChildViewById(rootView, id);
+      SurfaceViewRenderer cameraPreview = ViewBindings.findChildViewById(rootView, id);
       if (cameraPreview == null) {
         break missingId;
       }
@@ -104,8 +109,14 @@ public final class ActivitySosStreamBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.viewerCountText;
+      TextView viewerCountText = ViewBindings.findChildViewById(rootView, id);
+      if (viewerCountText == null) {
+        break missingId;
+      }
+
       return new ActivitySosStreamBinding((FrameLayout) rootView, cameraPreview, locationText,
-          sessionText, statusText, stopButton);
+          sessionText, statusText, stopButton, viewerCountText);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

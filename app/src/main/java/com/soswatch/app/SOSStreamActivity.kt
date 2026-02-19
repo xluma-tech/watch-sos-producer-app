@@ -4,63 +4,51 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.location.Location
-import android.media.AudioFormat
-import android.media.AudioRecord
-import android.media.MediaRecorder
 import android.os.Bundle
 import android.os.Looper
-import android.telephony.SmsManager
 import android.util.Log
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.camera.core.CameraSelector
-import androidx.camera.core.ImageAnalysis
-import androidx.camera.core.ImageProxy
-import androidx.camera.core.Preview
-import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.camera.view.PreviewView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.location.*
-import com.soswatch.app.api.MockSOSApi
+import com.soswatch.app.services.SocketService
+import com.soswatch.app.services.WebRTCService
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.isActive
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
+import org.json.JSONObject
+import org.webrtc.EglBase
+import org.webrtc.RendererCommon
+import org.webrtc.SurfaceViewRenderer
 
 class SOSStreamActivity : ComponentActivity() {
 
-    private lateinit var cameraPreview: PreviewView
+    private lateinit var cameraPreview: SurfaceViewRenderer
     private lateinit var statusText: TextView
     private lateinit var sessionText: TextView
     private lateinit var locationText: TextView
+    private lateinit var viewerCountText: TextView
     private lateinit var stopButton: Button
 
-    private var sessionId: String? = null
+    private lateinit var socketService: SocketService
+    private lateinit var webRTCService: WebRTCService
+    private var localVideoTrack: org.webrtc.VideoTrack? = null
+    
     private var isStreaming = false
-    private var cameraExecutor: ExecutorService? = null
-    private var audioRecord: AudioRecord? = null
-    private var audioStreamJob: Job? = null
+    private var isCleaningUp = false
+    private val connectedViewers = mutableSetOf<String>()
     
     // Location
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var locationCallback: LocationCallback
     private var currentLocation: Location? = null
-    private var smsSent = false
-    
-    // Contacts
-    private var trustedContacts: List<Contact> = emptyList()
 
     companion object {
         private const val TAG = "SOSStreamActivity"
-        private const val SAMPLE_RATE = 16000
-        private const val CHANNEL_CONFIG = AudioFormat.CHANNEL_IN_MONO
-        private const val AUDIO_FORMAT = AudioFormat.ENCODING_PCM_16BIT
         private const val LOCATION_UPDATE_INTERVAL = 5000L // 5 seconds
     }
 
@@ -68,9 +56,8 @@ class SOSStreamActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_sos_stream)
 
-        trustedContacts = TrustedContacts.getContacts(this)
-
         initViews()
+        initServices()
         initLocation()
         startSOSSession()
     }
@@ -80,10 +67,38 @@ class SOSStreamActivity : ComponentActivity() {
         statusText = findViewById(R.id.statusText)
         sessionText = findViewById(R.id.sessionText)
         locationText = findViewById(R.id.locationText)
+        viewerCountText = findViewById(R.id.viewerCountText)
         stopButton = findViewById(R.id.stopButton)
 
         stopButton.setOnClickListener {
             stopStreaming()
+        }
+    }
+
+    private fun initServices() {
+        socketService = SocketService()
+        webRTCService = WebRTCService(this, socketService)
+        
+        try {
+            webRTCService.initialize()
+            
+            // Initialize SurfaceViewRenderer with WebRTC's EglBase
+            val eglBaseContext = webRTCService.getEglBaseContext()
+            if (eglBaseContext != null) {
+                cameraPreview.init(eglBaseContext, null)
+                cameraPreview.setScalingType(RendererCommon.ScalingType.SCALE_ASPECT_FILL)
+                cameraPreview.setMirror(true)
+                cameraPreview.setEnableHardwareScaler(true)
+                Log.d(TAG, "SurfaceViewRenderer initialized successfully")
+            } else {
+                Log.e(TAG, "Failed to get EglBase context")
+                Toast.makeText(this, "WebRTC initialization failed", Toast.LENGTH_SHORT).show()
+                finish()
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error initializing services", e)
+            Toast.makeText(this, "Initialization error: ${e.message}", Toast.LENGTH_SHORT).show()
+            finish()
         }
     }
 
@@ -96,12 +111,6 @@ class SOSStreamActivity : ComponentActivity() {
                     currentLocation = location
                     updateLocationUI(location)
                     sendLocationToServer(location)
-                    
-                    // Send SMS on first location fix
-                    if (!smsSent) {
-                        sendEmergencySMS(location)
-                        smsSent = true
-                    }
                 }
             }
         }
@@ -114,54 +123,10 @@ class SOSStreamActivity : ComponentActivity() {
     }
 
     private fun sendLocationToServer(location: Location) {
-        lifecycleScope.launch(Dispatchers.IO) {
-            sessionId?.let { sid ->
-                MockSOSApi.sendLocation(sid, location.latitude, location.longitude)
-            }
-        }
-    }
-
-    @SuppressLint("MissingPermission")
-    private fun sendEmergencySMS(location: Location) {
-        if (trustedContacts.isEmpty()) return
-
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS)
-            != PackageManager.PERMISSION_GRANTED) {
-            Log.w(TAG, "SMS permission not granted")
-            runOnUiThread {
-                Toast.makeText(this, "SMS permission not granted", Toast.LENGTH_SHORT).show()
-            }
-            return
-        }
-
-        val googleMapsLink = "https://maps.google.com/?q=${location.latitude},${location.longitude}"
-        val message = "SOS EMERGENCY! I need help! Location: $googleMapsLink"
-
-        try {
-            @Suppress("DEPRECATION")
-            val smsManager = SmsManager.getDefault()
-            val parts = smsManager.divideMessage(message)
-
-            var sentCount = 0
-            trustedContacts.forEach { contact ->
-                try {
-                    smsManager.sendMultipartTextMessage(contact.number, null, parts, null, null)
-                    sentCount++
-                    Log.d(TAG, "SMS sent to ${contact.name}")
-                } catch (e: Exception) {
-                    Log.e(TAG, "Failed to send SMS to ${contact.name}", e)
-                }
-            }
-
-            runOnUiThread {
-                Toast.makeText(this, "SOS sent to $sentCount contacts", Toast.LENGTH_SHORT).show()
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to send SMS", e)
-            runOnUiThread {
-                Toast.makeText(this, "Failed to send SMS", Toast.LENGTH_SHORT).show()
-            }
-        }
+        socketService.socket?.emit("location-update", JSONObject().apply {
+            put("lat", location.latitude)
+            put("lng", location.longitude)
+        })
     }
 
     @SuppressLint("MissingPermission")
@@ -189,158 +154,162 @@ class SOSStreamActivity : ComponentActivity() {
         lifecycleScope.launch {
             statusText.text = "Connecting..."
             
-            val result = MockSOSApi.startSOS()
+            // Connect socket
+            socketService.connect()
             
-            result.onSuccess { response ->
-                sessionId = response.sessionId
-                sessionText.text = "Session: ${response.sessionId}"
-                statusText.text = "🔴 STREAMING"
-                isStreaming = true
-                
-                startCameraStream()
-                startAudioStream()
-                startLocationUpdates()
-            }.onFailure { error ->
-                statusText.text = "Failed to connect"
-                Toast.makeText(this@SOSStreamActivity, "Error: ${error.message}", Toast.LENGTH_SHORT).show()
-                finish()
-            }
-        }
-    }
-
-    private fun startCameraStream() {
-        cameraExecutor = Executors.newSingleThreadExecutor()
-        
-        // Use COMPATIBLE mode with TextureView for better support on Android 8.1
-        cameraPreview.implementationMode = PreviewView.ImplementationMode.COMPATIBLE
-        cameraPreview.scaleType = PreviewView.ScaleType.FILL_CENTER
-        
-        val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
-        
-        cameraProviderFuture.addListener({
-            try {
-                val cameraProvider = cameraProviderFuture.get()
-                
-                // Build preview use case
-                val preview = Preview.Builder()
-                    .build()
-                
-                val imageAnalyzer = ImageAnalysis.Builder()
-                    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                    .build()
-                    .also {
-                        it.setAnalyzer(cameraExecutor!!) { imageProxy ->
-                            processFrame(imageProxy)
-                        }
-                    }
-                
-                // Try back camera first, fall back to front camera
-                val cameraSelector = when {
-                    cameraProvider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA) -> {
-                        Log.d(TAG, "Using back camera")
-                        CameraSelector.DEFAULT_BACK_CAMERA
-                    }
-                    cameraProvider.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA) -> {
-                        Log.d(TAG, "Using front camera")
-                        CameraSelector.DEFAULT_FRONT_CAMERA
-                    }
-                    else -> {
-                        Log.e(TAG, "No camera available")
-                        runOnUiThread {
-                            Toast.makeText(this, "No camera found on device", Toast.LENGTH_LONG).show()
-                        }
-                        return@addListener
-                    }
-                }
-                
-                // Unbind all before rebinding
-                cameraProvider.unbindAll()
-                
-                // Bind use cases to camera
-                val camera = cameraProvider.bindToLifecycle(this, cameraSelector, preview, imageAnalyzer)
-                
-                // Connect preview to PreviewView AFTER binding
-                preview.setSurfaceProvider(cameraPreview.surfaceProvider)
-                
-                Log.d(TAG, "Camera bound successfully, preview connected")
-                
-            } catch (e: Exception) {
-                Log.e(TAG, "Camera initialization failed", e)
-                runOnUiThread {
-                    Toast.makeText(this, "Camera error: ${e.message}", Toast.LENGTH_LONG).show()
-                }
+            // Wait for connection
+            var attempts = 0
+            while (!socketService.isConnected() && attempts < 10) {
+                delay(500)
+                attempts++
             }
             
-        }, ContextCompat.getMainExecutor(this))
-    }
-
-    private fun processFrame(imageProxy: ImageProxy) {
-        if (!isStreaming || sessionId == null) {
-            imageProxy.close()
-            return
-        }
-
-        val buffer = imageProxy.planes[0].buffer
-        val data = ByteArray(buffer.remaining())
-        buffer.get(data)
-        
-        lifecycleScope.launch(Dispatchers.IO) {
-            sessionId?.let { sid ->
-                MockSOSApi.sendVideoFrame(sid, data)
+            if (!socketService.isConnected()) {
+                withContext(Dispatchers.Main) {
+                    statusText.text = "Connection failed"
+                    Toast.makeText(this@SOSStreamActivity, "Failed to connect to server", Toast.LENGTH_SHORT).show()
+                    finish()
+                }
+                return@launch
             }
-        }
-        
-        imageProxy.close()
-    }
-
-    private fun startAudioStream() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) 
-            != PackageManager.PERMISSION_GRANTED) {
-            Log.w(TAG, "Audio permission not granted")
-            return
-        }
-
-        val bufferSize = AudioRecord.getMinBufferSize(SAMPLE_RATE, CHANNEL_CONFIG, AUDIO_FORMAT)
-        
-        try {
-            audioRecord = AudioRecord(
-                MediaRecorder.AudioSource.MIC,
-                SAMPLE_RATE,
-                CHANNEL_CONFIG,
-                AUDIO_FORMAT,
-                bufferSize
+            
+            setupSocketListeners()
+            
+            // Create local media stream
+            val eglBaseContext = webRTCService.getEglBaseContext()
+            if (eglBaseContext == null) {
+                withContext(Dispatchers.Main) {
+                    statusText.text = "Init failed"
+                    Toast.makeText(this@SOSStreamActivity, "WebRTC initialization failed", Toast.LENGTH_SHORT).show()
+                    finish()
+                }
+                return@launch
+            }
+            
+            val surfaceTextureHelper = org.webrtc.SurfaceTextureHelper.create(
+                "CaptureThread",
+                eglBaseContext
             )
             
-            audioRecord?.startRecording()
+            val localStream = webRTCService.createLocalMediaStream(surfaceTextureHelper)
             
-            audioStreamJob = lifecycleScope.launch(Dispatchers.IO) {
-                val audioBuffer = ByteArray(bufferSize)
+            if (localStream == null) {
+                withContext(Dispatchers.Main) {
+                    statusText.text = "Camera failed"
+                    Toast.makeText(this@SOSStreamActivity, "Failed to access camera", Toast.LENGTH_SHORT).show()
+                    finish()
+                }
+                return@launch
+            }
+            
+            // Attach video track to preview
+            val videoTrack = localStream.videoTracks.firstOrNull()
+            if (videoTrack != null) {
+                localVideoTrack = videoTrack
+                videoTrack.addSink(cameraPreview)
+                Log.d(TAG, "Video track attached to renderer")
+            }
+            
+            // Emit producer-join
+            val producerName = "SOS Watch ${android.os.Build.MODEL}"
+            socketService.socket?.emit("producer-join", JSONObject().apply {
+                put("producerName", producerName)
+            })
+            
+            Log.d(TAG, "Producer join emitted")
+        }
+    }
+
+    private fun setupSocketListeners() {
+        socketService.socket?.on("producer-ready") { args ->
+            Log.d(TAG, "Producer ready received")
+            runOnUiThread {
+                val data = args.getOrNull(0) as? JSONObject
+                val sessionId = data?.optString("sessionId") ?: "Unknown"
+                sessionText.text = "Session: $sessionId"
+                statusText.text = "🔴 LIVE"
+                isStreaming = true
                 
-                while (isActive && isStreaming) {
-                    val bytesRead = audioRecord?.read(audioBuffer, 0, bufferSize) ?: 0
-                    
-                    if (bytesRead > 0) {
-                        sessionId?.let { sid ->
-                            MockSOSApi.sendAudioData(sid, audioBuffer.copyOf(bytesRead))
-                        }
-                    }
+                // Emit producer-streaming
+                socketService.socket?.emit("producer-streaming")
+                
+                // Start location updates
+                startLocationUpdates()
+            }
+        }
+        
+        socketService.socket?.on("new-viewer") { args ->
+            Log.d(TAG, "New viewer received")
+            val data = args.getOrNull(0) as? JSONObject
+            val viewerId = data?.optString("viewerId")
+            
+            if (viewerId != null) {
+                runOnUiThread {
+                    connectedViewers.add(viewerId)
+                    updateViewerCount()
+                }
+                
+                // Create peer connection for this viewer
+                webRTCService.createProducerConnection(viewerId) { iceCandidate ->
+                    socketService.socket?.emit("ice-candidate", JSONObject().apply {
+                        put("candidate", JSONObject().apply {
+                            put("candidate", iceCandidate.sdp)
+                            put("sdpMid", iceCandidate.sdpMid)
+                            put("sdpMLineIndex", iceCandidate.sdpMLineIndex)
+                        })
+                        put("targetId", viewerId)
+                    })
                 }
             }
-        } catch (e: SecurityException) {
-            Log.e(TAG, "Audio recording failed", e)
         }
+        
+        socketService.socket?.on("viewer-disconnected") { args ->
+            Log.d(TAG, "Viewer disconnected")
+            val data = args.getOrNull(0) as? JSONObject
+            val viewerId = data?.optString("viewerId")
+            
+            if (viewerId != null) {
+                webRTCService.removeViewerConnection(viewerId)
+                runOnUiThread {
+                    connectedViewers.remove(viewerId)
+                    updateViewerCount()
+                }
+            }
+        }
+        
+        socketService.socket?.on("answer") { args ->
+            Log.d(TAG, "Answer received")
+            val data = args.getOrNull(0) as? JSONObject
+            val viewerId = data?.optString("viewerId")
+            val answer = data?.optJSONObject("answer")
+            
+            if (viewerId != null && answer != null) {
+                webRTCService.setRemoteAnswer(viewerId, answer)
+            }
+        }
+        
+        socketService.socket?.on("ice-candidate") { args ->
+            Log.d(TAG, "ICE candidate received")
+            val data = args.getOrNull(0) as? JSONObject
+            val senderId = data?.optString("senderId")
+            val candidate = data?.optJSONObject("candidate")
+            
+            if (senderId != null && candidate != null) {
+                webRTCService.addIceCandidate(senderId, candidate)
+            }
+        }
+    }
+
+    private fun updateViewerCount() {
+        viewerCountText.text = "👁 ${connectedViewers.size} viewers"
     }
 
     private fun stopStreaming() {
         isStreaming = false
         
         lifecycleScope.launch {
-            sessionId?.let { sid ->
-                val result = MockSOSApi.stopSOS(sid)
-                result.onSuccess { response ->
-                    Log.d(TAG, "SOS stopped. Stats: ${response.totalVideoFrames} video, ${response.totalAudioPackets} audio, ${response.totalLocationUpdates} location")
-                }
-            }
+            // Emit producer-leave
+            socketService.socket?.emit("producer-leave")
             
             withContext(Dispatchers.Main) {
                 cleanup()
@@ -350,22 +319,57 @@ class SOSStreamActivity : ComponentActivity() {
     }
 
     private fun cleanup() {
-        stopLocationUpdates()
-        audioStreamJob?.cancel()
-        
-        audioRecord?.apply {
-            stop()
-            release()
+        if (isCleaningUp) {
+            Log.d(TAG, "Cleanup already in progress, skipping")
+            return
         }
-        audioRecord = null
+        isCleaningUp = true
         
-        cameraExecutor?.shutdown()
-        cameraExecutor = null
+        Log.d(TAG, "Starting cleanup...")
+        
+        // CRITICAL: Remove video track from renderer FIRST
+        try {
+            if (localVideoTrack != null) {
+                localVideoTrack?.removeSink(cameraPreview)
+                Log.d(TAG, "Video track removed from renderer")
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error removing video track sink", e)
+        }
+        
+        // Now safe to release renderer
+        try {
+            cameraPreview.release()
+            Log.d(TAG, "Camera preview released")
+        } catch (e: Exception) {
+            Log.e(TAG, "Error releasing camera preview", e)
+        }
+        
+        // Stop location updates
+        stopLocationUpdates()
+        
+        // Dispose WebRTC service (this will stop capture and dispose everything)
+        try {
+            webRTCService.dispose()
+            Log.d(TAG, "WebRTC service disposed")
+        } catch (e: Exception) {
+            Log.e(TAG, "Error disposing WebRTC service", e)
+        }
+        
+        // Disconnect socket
+        try {
+            socketService.disconnect()
+            Log.d(TAG, "Socket disconnected")
+        } catch (e: Exception) {
+            Log.e(TAG, "Error disconnecting socket", e)
+        }
+        
+        Log.d(TAG, "Cleanup completed")
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        if (isStreaming) {
+        if (isStreaming && !isCleaningUp) {
             isStreaming = false
             cleanup()
         }

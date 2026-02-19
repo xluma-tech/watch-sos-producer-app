@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="#000000">
 
-    <androidx.camera.view.PreviewView
+    <org.webrtc.SurfaceViewRenderer
         android:id="@+id/cameraPreview"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
@@ -32,6 +32,14 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="#FFFFFF"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/viewerCountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="👁 0 viewers"
+            android:textColor="#4CAF50"
             android:textSize="10sp" />
 
         <TextView

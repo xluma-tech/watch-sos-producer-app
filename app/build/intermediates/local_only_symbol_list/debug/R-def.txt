@@ -5,14 +5,12 @@ drawable ic_launcher_foreground
 drawable sos_button_bg
 drawable stop_button_bg
 id cameraPreview
-id contactText
 id locationText
-id selectContactButton
 id sessionText
 id sosButton
 id statusText
 id stopButton
-id titleText
+id viewerCountText
 layout activity_main
 layout activity_sos_stream
 mipmap ic_launcher

@@ -1,16 +1,22 @@
-#Tue Jan 13 20:56:33 IST 2026
-path.4=9/classes.dex
-path.3=3/classes.dex
+#Fri Feb 20 01:10:33 IST 2026
+path.4=3/classes.dex
+path.3=11/classes.dex
 path.2=10/classes.dex
 path.1=0/classes.dex
+path.6=classes2.dex
+path.5=9/classes.dex
 path.0=classes.dex
-base.4=E\:\\Xluma Project\\Stadium-watch-demo-app-main\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\9\\classes.dex
-base.3=E\:\\Xluma Project\\Stadium-watch-demo-app-main\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\3\\classes.dex
-base.2=E\:\\Xluma Project\\Stadium-watch-demo-app-main\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\10\\classes.dex
-base.1=E\:\\Xluma Project\\Stadium-watch-demo-app-main\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
-base.0=E\:\\Xluma Project\\Stadium-watch-demo-app-main\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
+base.4=/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/intermediates/dex/debug/mergeProjectDexDebug/3/classes.dex
+base.3=/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/intermediates/dex/debug/mergeProjectDexDebug/11/classes.dex
+base.2=/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/intermediates/dex/debug/mergeProjectDexDebug/10/classes.dex
+base.1=/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex
+base.0=/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex
 renamed.3=classes4.dex
 renamed.2=classes3.dex
 renamed.1=classes2.dex
 renamed.0=classes.dex
+renamed.6=classes7.dex
+renamed.5=classes6.dex
+base.6=/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex
 renamed.4=classes5.dex
+base.5=/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/intermediates/dex/debug/mergeProjectDexDebug/9/classes.dex
