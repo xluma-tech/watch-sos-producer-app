@@ -1,0 +1,280 @@
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:13: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk = 34
+        ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/AndroidManifest.xml:27: Warning: Missing <meta-data android:name="com.google.android.wearable.standalone" ../> element [WearStandaloneAppFlag]
+    <application
+     ~~~~~~~~~~~
+
+   Explanation for issues of type "WearStandaloneAppFlag":
+   Wearable apps should specify whether they can work standalone, without a
+   phone app. Add a valid meta-data entry for
+   com.google.android.wearable.standalone to your application element and set
+   the value to true or false.
+   <meta-data android:name="com.google.android.wearable.standalone"
+              android:value="true"/>`
+
+   https://developer.android.com/training/wearables/apps/packaging.html
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/AndroidManifest.xml:41: Warning: Redundant label can be removed [RedundantLabel]
+            android:label="@string/app_name">
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "RedundantLabel":
+   When an activity does not have a label attribute, it will use the one from
+   the application tag. Since the application has already specified the same
+   label, the label on this activity can be omitted.
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:60: Warning: A newer version of androidx.core:core-ktx than 1.12.0 is available: 1.18.0 [GradleDependency]
+    implementation("androidx.core:core-ktx:1.12.0")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:61: Warning: A newer version of androidx.wear:wear than 1.3.0 is available: 1.4.0 [GradleDependency]
+    implementation("androidx.wear:wear:1.3.0")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:62: Warning: A newer version of androidx.appcompat:appcompat than 1.6.1 is available: 1.7.1 [GradleDependency]
+    implementation("androidx.appcompat:appcompat:1.6.1")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:63: Warning: A newer version of androidx.activity:activity-ktx than 1.8.2 is available: 1.13.0 [GradleDependency]
+    implementation("androidx.activity:activity-ktx:1.8.2")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:66: Warning: A newer version of androidx.camera:camera-core than 1.3.1 is available: 1.6.0 [GradleDependency]
+    implementation("androidx.camera:camera-core:1.3.1")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:67: Warning: A newer version of androidx.camera:camera-camera2 than 1.3.1 is available: 1.6.0 [GradleDependency]
+    implementation("androidx.camera:camera-camera2:1.3.1")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:68: Warning: A newer version of androidx.camera:camera-lifecycle than 1.3.1 is available: 1.6.0 [GradleDependency]
+    implementation("androidx.camera:camera-lifecycle:1.3.1")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:69: Warning: A newer version of androidx.camera:camera-view than 1.3.1 is available: 1.6.0 [GradleDependency]
+    implementation("androidx.camera:camera-view:1.3.1")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:72: Warning: A newer version of org.jetbrains.kotlinx:kotlinx-coroutines-android than 1.7.3 is available: 1.10.1 [GradleDependency]
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:73: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.6.2 is available: 2.10.0 [GradleDependency]
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:76: Warning: A newer version of com.google.android.gms:play-services-location than 21.0.1 is available: 21.3.0 [GradleDependency]
+    implementation("com.google.android.gms:play-services-location:21.0.1")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:79: Warning: A newer version of io.github.webrtc-sdk:android than 125.6422.06 is available: 144.7559.01 [GradleDependency]
+    implementation("io.github.webrtc-sdk:android:125.6422.06")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build.gradle.kts:85: Warning: A newer version of com.google.code.gson:gson than 2.10.1 is available: 2.13.1 [GradleDependency]
+    implementation("com.google.code.gson:gson:2.10.1")
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/AndroidManifest.xml:51: Warning: Expecting android:screenOrientation="unspecified" or "fullSensor" for this activity so the user can use the application in any orientation and provide a great experience on Chrome OS devices [LockedOrientationActivity]
+            android:screenOrientation="portrait" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "LockedOrientationActivity":
+   The <activity> element should not be locked to any orientation so that
+   users can take advantage of the multi-window environments and larger
+   screens available on Android. To fix the issue, consider declaring the
+   corresponding activity element with `screenOrientation="unspecified"or
+   "fullSensor"` attribute.
+
+   https://developer.android.com/topic/arc/window-management
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/layout/activity_main.xml:7: Warning: Possible overdraw: Root element paints background #000000 with a theme that also paints a background (inferred theme is @android:style/Theme.DeviceDefault) [Overdraw]
+    android:background="#000000"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/layout/activity_sos_stream.xml:6: Warning: Possible overdraw: Root element paints background #000000 with a theme that also paints a background (inferred theme is @android:style/Theme.DeviceDefault) [Overdraw]
+    android:background="#000000">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/drawable/sos_button_bg.xml:2: Warning: The resource R.drawable.sos_button_bg appears to be unused [UnusedResources]
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+^
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/values/strings.xml:6: Warning: Replace "..." with ellipsis character (…, &#8230;) ? [TypographyEllipsis]
+    <string name="streaming">Streaming...</string>
+                             ~~~~~~~~~~~~
+
+   Explanation for issues of type "TypographyEllipsis":
+   You can replace the string "..." with a dedicated ellipsis character,
+   ellipsis character (u2026, &#8230;). This can help make the text more
+   readable.
+
+   https://en.wikipedia.org/wiki/Ellipsis
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/mipmap-hdpi/ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+
+   Explanation for issues of type "MonochromeLauncherIcon":
+   If android:roundIcon and android:icon are both in your manifest, you must
+   either remove the reference to android:roundIcon if it is not needed; or,
+   supply the monochrome icon in the drawable defined by the android:roundIcon
+   and android:icon attribute.
+
+   For example, if android:roundIcon and android:icon are both in the
+   manifest, a launcher might choose to use android:roundIcon over
+   android:icon to display the adaptive app icon. Therefore, your themed
+   application iconwill not show if your monochrome attribute is not also
+   specified in android:roundIcon.
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/layout/activity_main.xml:60: Warning: Avoid using sizes smaller than 11sp: 10sp [SmallSp]
+            android:textSize="10sp"
+            ~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SmallSp":
+   Avoid using sizes smaller than 11sp.
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/layout/activity_main.xml:34: Warning: Missing contentDescription attribute on image [ContentDescription]
+            <ImageView
+             ~~~~~~~~~
+
+   Explanation for issues of type "ContentDescription":
+   Non-textual widgets like ImageViews and ImageButtons should use the
+   contentDescription attribute to specify a textual description of the widget
+   such that screen readers and other accessibility tools can adequately
+   describe the user interface.
+
+   Note that elements in application screens that are purely decorative and do
+   not provide any content or enable a user action should not have
+   accessibility content descriptions. In this case, set their descriptions to
+   @null. If your app's minSdkVersion is 16 or higher, you can instead set
+   these graphical elements' android:importantForAccessibility attributes to
+   no.
+
+   Note that for text fields, you should not set both the hint and the
+   contentDescription attributes since the hint will never be shown. Just set
+   the hint.
+
+   https://developer.android.com/guide/topics/ui/accessibility/apps#special-cases
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/java/com/soswatch/app/SOSStreamActivity.kt:122: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        locationText.text = "📍 $lat, $lng"
+                            ~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/java/com/soswatch/app/SOSStreamActivity.kt:155: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            statusText.text = "Connecting..."
+                               ~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/java/com/soswatch/app/SOSStreamActivity.kt:169: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                    statusText.text = "Connection failed"
+                                       ~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/java/com/soswatch/app/SOSStreamActivity.kt:182: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                    statusText.text = "Init failed"
+                                       ~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/java/com/soswatch/app/SOSStreamActivity.kt:198: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                    statusText.text = "Camera failed"
+                                       ~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/java/com/soswatch/app/SOSStreamActivity.kt:229: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                sessionText.text = "Session: $sessionId"
+                                   ~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/java/com/soswatch/app/SOSStreamActivity.kt:229: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                sessionText.text = "Session: $sessionId"
+                                    ~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/java/com/soswatch/app/SOSStreamActivity.kt:230: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                statusText.text = "🔴 LIVE"
+                                   ~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/java/com/soswatch/app/SOSStreamActivity.kt:304: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        viewerCountText.text = "👁 ${connectedViewers.size} viewers"
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/java/com/soswatch/app/SOSStreamActivity.kt:304: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        viewerCountText.text = "👁 ${connectedViewers.size} viewers"
+                                                           ~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/layout/activity_main.xml:20: Warning: Hardcoded string "SOS Watch", should use @string resource [HardcodedText]
+            android:text="SOS Watch"
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/layout/activity_main.xml:58: Warning: Hardcoded string "Tap to stream", should use @string resource [HardcodedText]
+            android:text="Tap to stream"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/layout/activity_sos_stream.xml:78: Warning: Hardcoded string "👁 0 viewers", should use @string resource [HardcodedText]
+                android:text="👁 0 viewers"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res/layout/activity_sos_stream.xml:87: Warning: Hardcoded string "📍 Getting location...", should use @string resource [HardcodedText]
+                android:text="📍 Getting location..."
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 38 warnings

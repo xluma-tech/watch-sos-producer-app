@@ -30,10 +30,10 @@ com.soswatch.app-appcompat-resources-1.6.1-28 /mnt/ssd/gradle-cache/caches/trans
 com.soswatch.app-play-services-basement-18.1.0-29 /mnt/ssd/gradle-cache/caches/transforms-3/f0e0373f982c296e9022f45ca8f895eb/transformed/play-services-basement-18.1.0/res
 com.soswatch.app-lifecycle-livedata-2.6.2-30 /mnt/ssd/gradle-cache/caches/transforms-3/f139da12e8cdd6c1d146292e8e2b6b9b/transformed/lifecycle-livedata-2.6.2/res
 com.soswatch.app-emoji2-views-helper-1.2.0-31 /mnt/ssd/gradle-cache/caches/transforms-3/fa7655f9fa3bf5ed9f92e617b514235c/transformed/emoji2-views-helper-1.2.0/res
-com.soswatch.app-pngs-32 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/generated/res/pngs/debug
-com.soswatch.app-resValues-33 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/generated/res/resValues/debug
-com.soswatch.app-packageDebugResources-34 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
-com.soswatch.app-packageDebugResources-35 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
-com.soswatch.app-merged_res-36 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/build/intermediates/merged_res/debug
-com.soswatch.app-debug-37 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/src/debug/res
-com.soswatch.app-main-38 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new/app/src/main/res
+com.soswatch.app-pngs-32 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build/generated/res/pngs/debug
+com.soswatch.app-resValues-33 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build/generated/res/resValues/debug
+com.soswatch.app-packageDebugResources-34 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+com.soswatch.app-packageDebugResources-35 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+com.soswatch.app-merged_res-36 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/build/intermediates/merged_res/debug
+com.soswatch.app-debug-37 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/debug/res
+com.soswatch.app-main-38 /mnt/ssd/xluma/stadium-app-demo/stadium-sos-new-watch/app/src/main/res

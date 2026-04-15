@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.1.4" type="partial_results">
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.soswatch.app.MainActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <entry
+            name="model"
+            string="color[ic_launcher_background(U)],drawable[animated_ripple(U),animated_button_blink(U),ripple_frame_2(U),gradient_bottom(U),ripple_frame_1(U),ripple_frame_4(U),stop_button_bg(U),ripple_frame_3(U),gradient_top(U),ic_launcher_foreground(U),ripple_frame_6(U),ripple_frame_5(U),green_circle_indicator(U),button_bright(U),button_dim(U),sos_button_bg(D)],id[cameraPreview(U),locationText(U),sessionText(U),centerIndicator(D),rippleView(U),statusText(U),stopButton(U),viewerCountText(U),sosButton(U)],layout[activity_main(U),activity_sos_stream(U)],mipmap[ic_launcher(U)],string[stop_button(U),app_name(U),streaming(U),sos_button(U)];1^5^3^8^6^c^b,2^e^f,1a^1^2^20,1b^9^1f^d^4^7^1d,1c^0^a;;;"/>
+        <location id="R.drawable.sos_button_bg"
+            file="${:app*debug*sourceProvider*0*resDir*0}/drawable/sos_button_bg.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="8"
+            endColumn="9"
+            endOffset="252"/>
+    </map>
+
+</incidents>

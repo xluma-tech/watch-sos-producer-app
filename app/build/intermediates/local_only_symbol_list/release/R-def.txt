@@ -1,0 +1,35 @@
+R_DEF: Internal format may change without notice
+local
+color ic_launcher_background
+drawable animated_button_blink
+drawable animated_ripple
+drawable button_bright
+drawable button_dim
+drawable gradient_bottom
+drawable gradient_top
+drawable green_circle_indicator
+drawable ic_launcher_foreground
+drawable ripple_frame_1
+drawable ripple_frame_2
+drawable ripple_frame_3
+drawable ripple_frame_4
+drawable ripple_frame_5
+drawable ripple_frame_6
+drawable sos_button_bg
+drawable stop_button_bg
+id cameraPreview
+id centerIndicator
+id locationText
+id rippleView
+id sessionText
+id sosButton
+id statusText
+id stopButton
+id viewerCountText
+layout activity_main
+layout activity_sos_stream
+mipmap ic_launcher
+string app_name
+string sos_button
+string stop_button
+string streaming

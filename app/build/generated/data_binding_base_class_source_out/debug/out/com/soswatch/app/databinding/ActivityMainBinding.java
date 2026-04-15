@@ -4,7 +4,8 @@ package com.soswatch.app.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
@@ -20,10 +21,15 @@ public final class ActivityMainBinding implements ViewBinding {
   private final BoxInsetLayout rootView;
 
   @NonNull
-  public final Button sosButton;
+  public final ImageView rippleView;
 
-  private ActivityMainBinding(@NonNull BoxInsetLayout rootView, @NonNull Button sosButton) {
+  @NonNull
+  public final FrameLayout sosButton;
+
+  private ActivityMainBinding(@NonNull BoxInsetLayout rootView, @NonNull ImageView rippleView,
+      @NonNull FrameLayout sosButton) {
     this.rootView = rootView;
+    this.rippleView = rippleView;
     this.sosButton = sosButton;
   }
 
@@ -54,13 +60,19 @@ public final class ActivityMainBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.rippleView;
+      ImageView rippleView = ViewBindings.findChildViewById(rootView, id);
+      if (rippleView == null) {
+        break missingId;
+      }
+
       id = R.id.sosButton;
-      Button sosButton = ViewBindings.findChildViewById(rootView, id);
+      FrameLayout sosButton = ViewBindings.findChildViewById(rootView, id);
       if (sosButton == null) {
         break missingId;
       }
 
-      return new ActivityMainBinding((BoxInsetLayout) rootView, sosButton);
+      return new ActivityMainBinding((BoxInsetLayout) rootView, rippleView, sosButton);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

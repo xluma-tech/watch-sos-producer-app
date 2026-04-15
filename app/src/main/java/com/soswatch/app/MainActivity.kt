@@ -4,15 +4,23 @@ import android.Manifest
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.drawable.AnimationDrawable
 import android.os.Bundle
-import android.widget.Button
+import android.os.Handler
+import android.os.Looper
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 
 class MainActivity : Activity() {
 
-    private lateinit var sosButton: Button
+    private lateinit var sosButton: FrameLayout
+    private lateinit var rippleView: ImageView
+    private lateinit var opacityHandler: Handler
+    private var opacityDirection = 1 // 1 for increasing, -1 for decreasing
+    private var currentOpacity = 0.6f
 
     private val requiredPermissions = arrayOf(
         Manifest.permission.CAMERA,
@@ -27,12 +35,46 @@ class MainActivity : Activity() {
         setContentView(R.layout.activity_main)
 
         sosButton = findViewById(R.id.sosButton)
+        rippleView = findViewById(R.id.rippleView)
+        opacityHandler = Handler(Looper.getMainLooper())
+
+        // Start animations
+        startAnimations()
 
         sosButton.setOnClickListener {
             onSOSClicked()
         }
 
         requestAllPermissions()
+    }
+
+    private fun startAnimations() {
+        // Start ripple animation
+        val rippleAnimation = rippleView.drawable as? AnimationDrawable
+        rippleAnimation?.start()
+
+        // Start button opacity animation
+        startOpacityAnimation()
+    }
+
+    private fun startOpacityAnimation() {
+        opacityHandler.postDelayed(object : Runnable {
+            override fun run() {
+                // Update opacity: 0.6 to 1.0
+                currentOpacity += (0.04f * opacityDirection)
+                
+                if (currentOpacity >= 1.0f) {
+                    currentOpacity = 1.0f
+                    opacityDirection = -1
+                } else if (currentOpacity <= 0.6f) {
+                    currentOpacity = 0.6f
+                    opacityDirection = 1
+                }
+                
+                sosButton.alpha = currentOpacity
+                opacityHandler.postDelayed(this, 100)
+            }
+        }, 100)
     }
 
     private fun requestAllPermissions() {
@@ -67,4 +109,10 @@ class MainActivity : Activity() {
             }
         }
     }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        opacityHandler.removeCallbacksAndMessages(null)
+    }
 }
+

@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-mergeReleaseResources-35:/layout/activity_sos_stream.xml",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/layout/activity_sos_stream.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-mergeReleaseResources-35:/layout/activity_main.xml",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/layout/activity_main.xml"
+    }
+]

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Ripple 1 - outermost (264dp, opacity 0.04) -->
+    <item>
+        <shape android:shape="oval">
+            <stroke android:width="2dp" android:color="#4CAF500A" />
+        </shape>
+    </item>
+    <!-- Ripple 2 - middle (224dp, opacity 0.24) -->
+    <item android:top="10dp" android:bottom="10dp" android:left="10dp" android:right="10dp">
+        <shape android:shape="oval">
+            <stroke android:width="2dp" android:color="#4CAF503D" />
+        </shape>
+    </item>
+    <!-- Ripple 3 - inner (184dp, opacity 0.44) -->
+    <item android:top="20dp" android:bottom="20dp" android:left="20dp" android:right="20dp">
+        <shape android:shape="oval">
+            <stroke android:width="2dp" android:color="#4CAF5070" />
+        </shape>
+    </item>
+</layer-list>

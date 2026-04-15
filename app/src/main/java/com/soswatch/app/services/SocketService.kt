@@ -11,9 +11,7 @@ class SocketService {
     
     companion object {
         private const val TAG = "SocketService"
-        // TODO: Replace with your server URL
-        private const val SERVER_URL = "https://stadium-streaming-demo-production.up.railway.app" // For Android emulator
-        // private const val SERVER_URL = "http://YOUR_SERVER_IP:3000" // For real device
+        private const val SERVER_URL = "https://sosstreaming.xluma.in"
     }
     
     fun connect() {

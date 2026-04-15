@@ -1,26 +1,182 @@
 [
     {
-        "merged": "com.soswatch.app-merged_res-36:/drawable_stop_button_bg.xml.flat",
-        "source": "com.soswatch.app-main-38:/drawable/stop_button_bg.xml"
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_4.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_4.xml"
     },
     {
-        "merged": "com.soswatch.app-merged_res-36:/layout_activity_sos_stream.xml.flat",
-        "source": "com.soswatch.app-main-38:/layout/activity_sos_stream.xml"
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_glow_6.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_glow_6.xml"
     },
     {
-        "merged": "com.soswatch.app-merged_res-36:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.soswatch.app-main-38:/drawable/ic_launcher_foreground.xml"
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_2.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_2.xml"
     },
     {
-        "merged": "com.soswatch.app-merged_res-36:/drawable_sos_button_bg.xml.flat",
-        "source": "com.soswatch.app-main-38:/drawable/sos_button_bg.xml"
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_4.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_4.xml"
     },
     {
-        "merged": "com.soswatch.app-merged_res-36:/mipmap-hdpi_ic_launcher.xml.flat",
-        "source": "com.soswatch.app-main-38:/mipmap-hdpi/ic_launcher.xml"
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_glow_1.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_glow_1.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_animated_button_blink.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/animated_button_blink.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_15.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_15.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_glow_10.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_glow_10.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_gradient_bottom.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/gradient_bottom.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_glow_8.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_glow_8.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_10.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_10.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_9.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_9.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_animated_ripple.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/animated_ripple.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_bright.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_bright.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_1.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_1.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/layout_activity_sos_stream.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/layout/activity_sos_stream.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_7.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_7.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_dim.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_dim.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_glow_4.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_glow_4.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_5.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_5.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_12.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_12.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_14.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_14.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_3.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_3.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_stop_button_bg.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/stop_button_bg.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.soswatch.app-merged_res-36:/drawable_button_solid_green.xml.flat",
+        "source": "com.soswatch.app-main-38:/drawable/button_solid_green.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_sos_button_bg.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/sos_button_bg.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_5.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_5.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_glow_7.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_glow_7.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_glow_9.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_glow_9.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_8.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_8.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_11.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_11.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_glow_2.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_glow_2.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_3.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_3.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_glow_3.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_glow_3.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_6.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_6.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_green_circle_indicator.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/green_circle_indicator.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_gradient_top.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/gradient_top.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/layout_activity_main.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/layout/activity_main.xml"
     },
     {
         "merged": "com.soswatch.app-merged_res-36:/layout_activity_main.xml.flat",
         "source": "com.soswatch.app-main-38:/layout/activity_main.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/mipmap-hdpi_ic_launcher.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/mipmap-hdpi/ic_launcher.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_1.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_1.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_frame_13.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_frame_13.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_ripple_2.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/ripple_2.xml"
+    },
+    {
+        "merged": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-merged_res-36:/drawable_button_glow_5.xml.flat",
+        "source": "/mnt/ssd/gradle-cache/daemon/8.4/com.soswatch.app-main-38:/drawable/button_glow_5.xml"
     }
 ]

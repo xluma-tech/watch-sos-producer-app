@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.1.4" type="conditional_incidents">
+
+    <incident
+        id="WearStandaloneAppFlag"
+        severity="warning"
+        message="Missing `&lt;meta-data android:name=&quot;com.google.android.wearable.standalone&quot; ../>` element">
+        <fix-data metadata="true"/>
+        <location
+            file="${:app*debug*sourceProvider*0*manifest*0}"
+            line="27"
+            column="6"
+            startOffset="1669"
+            endLine="27"
+            endColumn="17"
+            endOffset="1680"/>
+        <map>
+            <condition
+                allOf="true">                <condition targetGE="23"/>
+                <condition library="false"/>
+
+            </condition>        </map>
+    </incident>
+
+    <incident
+        id="LockedOrientationActivity"
+        severity="warning"
+        message="Expecting `android:screenOrientation=&quot;unspecified&quot;` or `&quot;fullSensor&quot;` for this activity so the user can use the application in any orientation and provide a great experience on Chrome OS devices">
+        <fix-attribute
+            description="Set screenOrientation=&quot;fullSensor&quot;"
+            robot="true"
+            independent="true"
+            namespace="http://schemas.android.com/apk/res/android"
+            attribute="screenOrientation"
+            value="fullSensor"/>
+        <location
+            file="${:app*debug*sourceProvider*0*manifest*0}"
+            line="51"
+            column="13"
+            startOffset="2500"
+            endLine="51"
+            endColumn="49"
+            endOffset="2536"/>
+        <map>
+            <condition library="false"/>
+        </map>
+    </incident>
+
+    <incident
+        id="DuplicatePlatformClasses"
+        severity="fatal"
+        message="`json` defines classes that conflict with classes now provided by Android. Solutions include finding newer versions or alternative libraries that don&apos;t have the same problem (for example, for `httpclient` use `HttpUrlConnection` or `okhttp` instead), or repackaging the library using something like `jarjar`.">
+        <location
+            file="${:app*projectDir}/build.gradle.kts"/>
+    </incident>
+
+</incidents>

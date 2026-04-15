@@ -17,21 +17,63 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="SOS Watch"
+            android:text="Live Stream"
             android:textColor="#FFFFFF"
             android:textSize="16sp"
             android:textStyle="bold"
             android:layout_marginBottom="16dp" />
 
-        <Button
-            android:id="@+id/sosButton"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            android:background="@drawable/sos_button_bg"
-            android:text="@string/sos_button"
-            android:textColor="#FFFFFF"
-            android:textSize="28sp"
-            android:textStyle="bold" />
+        <!-- Ripple effect container -->
+        <FrameLayout
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_gravity="center"
+            android:layout_marginBottom="16dp">
+
+            <!-- Animated ripple -->
+            <ImageView
+                android:id="@+id/rippleView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/animated_ripple"
+                android:scaleType="centerInside" />
+
+            <!-- Animated button with shield and text -->
+            <FrameLayout
+                android:id="@+id/sosButton"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_gravity="center"
+                android:background="@drawable/button_solid_green"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🛡️"
+                        android:textSize="32sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Live"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp" />
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+        </FrameLayout>
 
         <TextView
             android:layout_width="wrap_content"
